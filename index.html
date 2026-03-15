@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TypeScript & OOP · Study Material</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+ </head>
+  <body>
+    <main class="reviewer" id="top">
+      <header class="header">
+        <h1>TypeScript + OOP <span>reviewer</span></h1>
+        <div class="sub">
+          complete study material · instructor ready · example driven
+        </div>
+        <div class="meta">
+          <span class="badge">📘 modern JS superset</span>
+          <span class="badge">⚙️ static typing</span>
+          <span class="badge">🧱 4 pillars of OOP</span>
+          <span class="badge">🧪 practical code</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <section>
+          <h2>📌 1. Why TypeScript?</h2>
+          <p>
+            <strong>TypeScript = JavaScript + type safety.</strong> It compiles
+            to plain JS but gives you tools to prevent bugs.
+          </p>
+          <div class="card-grid">
+            <article class="card">
+              <h4>✅ catch early</h4>
+              errors at compile time, not in front of users.
+              <span class="small-mono">"undefined is not a function"</span> →
+              caught before runtime.
+            </article>
+            <article class="card">
+              <h4>🧠 self-documenting</h4>
+              types describe intent. Functions tell you what they expect and
+              return.
+            </article>
+            <article class="card">
+              <h4>🔧 IDE superpowers</h4>
+              autocomplete, refactoring, inline docs — works great in VS Code.
+            </article>
+            <article class="card">
+              <h4>👥 team scale</h4>
+              large codebases stay predictable and maintainable.
+            </article>
+          </div>
+        </section>
+
+        <section>
+          <h2>🔤 2. TypeScript fundamentals</h2>
+          <h3>📦 basic annotations</h3>
+          <div class="code-block">
+            <span class="comment">// explicit types</span>
+            let username: string = "Alice"; let age: number = 30; let
+            isLoggedIn: boolean = false;
+
+            <span class="comment">// type inference</span>
+            let city = "New York";
+            <span class="comment">// inferred as string</span>
+            <span class="comment">// city = 101; // error</span>
+
+            <span class="comment">// arrays</span>
+            let scores: number[] = [98, 76, 88]; let names: Array&lt;string&gt;
+            = ["Ali", "Bob"];
+
+            <span class="comment">// union types</span>
+            let identifier: string | number; identifier = "ABC123"; identifier =
+            98765;
+
+            <span class="comment">// type aliases</span>
+            type ID = string | number; let userID: ID = "usr_001";
+          </div>
+
+          <h3>⚡ functions & interfaces</h3>
+          <div class="code-block">
+            <span class="comment">// function parameter & return types</span>
+            function greet(person: string): string { return `Hello, ${person}`;
+            }
+
+            <span class="comment">// void return</span>
+            function log(msg: string): void { console.log(msg); }
+
+            <span class="comment">// interface (object shape)</span>
+            interface Person { firstName: string; lastName: string; age: number;
+            email?: string; <span class="comment">// optional</span> readonly
+            id: number; <span class="comment">// cannot change</span>
+            } function describe(p: Person): string { return `${p.firstName}
+            ${p.lastName}, age ${p.age}`; } const alice: Person = { firstName:
+            "Alice", lastName: "Smith", age: 30, id: 101 };
+          </div>
+        </section>
+
+        <section>
+          <h2>🧱 3. Object‑Oriented Programming — four pillars</h2>
+          <div class="pillar-box">
+            <article class="pillar">
+              <strong>📦 Encapsulation</strong>
+              bundle data & methods; hide internals (<span class="small-mono"
+                >private</span
+              >, <span class="small-mono">protected</span>)
+            </article>
+            <article class="pillar">
+              <strong>🎭 Abstraction</strong>
+              hide complexity, expose essentials (interfaces, abstract classes)
+            </article>
+            <article class="pillar">
+              <strong>⬇️ Inheritance</strong>
+              child classes reuse parent code (<span class="small-mono"
+                >extends</span
+              >)
+            </article>
+            <article class="pillar">
+              <strong>🔄 Polymorphism</strong>
+              many forms — same method, different behaviour (override)
+            </article>
+          </div>
+        </section>
+
+        <section>
+          <h2>🏛️ 4. OOP in TypeScript (classes in depth)</h2>
+          <h3>base class & constructor</h3>
+          <div class="code-block">
+            class Animal { name: string; age: number; constructor(name: string,
+            age: number) { this.name = name; this.age = age; } move(distance:
+            number = 0): void { console.log(`${this.name} moved ${distance}m.`);
+            } makeSound(): void { console.log("animal sound"); } } const pet =
+            new Animal("Rex", 4); pet.move(20);
+          </div>
+
+          <h3>🔐 access modifiers (encapsulation)</h3>
+          <div class="code-block">
+            class Person { public name: string;
+            <span class="comment">// anywhere</span> private ssn: string;
+            <span class="comment">// only inside this class</span> protected
+            age: number;
+            <span class="comment">// inside class & subclasses</span>
+
+            constructor(name: string, ssn: string, age: number) { this.name =
+            name; this.ssn = ssn; this.age = age; } } class Employee extends
+            Person { showInfo() { console.log(this.name);
+            <span class="comment">// ✅ public</span> console.log(this.age);
+            <span class="comment">// ✅ protected</span>
+            <span class="comment"
+              >// console.log(this.ssn); // ❌ private error</span
+            >
+            } }
+          </div>
+
+          <h3>🐕 inheritance & polymorphism (override)</h3>
+          <div class="code-block">
+            class Dog extends Animal { makeSound(): void { console.log("Woof!
+            woof!"); } wagTail(): void { console.log(`${this.name} is happy!`);
+            } } class Cat extends Animal { makeSound(): void {
+            console.log("Meow..."); } } const animals: Animal[] = [new
+            Dog("Bolt", 2), new Cat("Luna", 1)]; animals.forEach(a =&gt; (a.makeSound() ) );
+            <span class="comment">// Woof! / Meow... (polymorphism)</span>
+          </div>
+
+          <h3>📜 interfaces with classes (implements contract)</h3>
+          <div class="code-block">
+            interface IAnimal { name: string; makeSound(): void; } class Snake
+            implements IAnimal { name: string; constructor(name: string) {
+            this.name = name; } makeSound(): void { console.log("Hiss..."); } }
+          </div>
+
+          <hr />
+        </section>
+
+        <section>
+          <h2>📚 5. Practical case: library system (OOP + TS)</h2>
+          <p>
+            <strong
+              >Interfaces, abstract class, inheritance, polymorphism,
+              encapsulation</strong
+            >
+            — all together.
+          </p>
+          <div class="code-block">
+            <span class="comment">// ---------- abstractions ----------</span>
+            interface IItem { id: number; title: string; getInfo(): string; }
+            interface IBorrowable { borrowerName?: string; dueDate?: Date;
+            borrow(borrower: string): void; return(): void; }
+
+            <span class="comment">// abstract base class</span>
+            abstract class LibraryItem implements IItem { public readonly id:
+            number; public title: string; protected isBorrowed: boolean = false;
+            <span class="comment">// encapsulated</span>
+
+            constructor(id: number, title: string) { this.id = id; this.title =
+            title; } abstract getInfo(): string;
+            <span class="comment">// must be implemented</span>
+
+            public checkAvailability(): string { return this.isBorrowed ? "⛔
+            Not available" : "✅ Available"; } }
+
+            <span class="comment"
+              >// ---------- Book (inherits + implements IBorrowable)
+              ----------</span
+            >
+            class Book extends LibraryItem implements IBorrowable { public
+            author: string; public borrowerName?: string; public dueDate?: Date;
+            constructor(id: number, title: string, author: string) { super(id,
+            title); this.author = author; } getInfo(): string { return `📖
+            ${this.title} by ${this.author} [${this.checkAvailability()}]`; }
+            borrow(borrower: string): void { if (this.isBorrowed) {
+            console.log(`"${this.title}" already borrowed.`); return; }
+            this.isBorrowed = true; this.borrowerName = borrower; this.dueDate =
+            new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
+            console.log(`"${this.title}" borrowed by ${borrower}, due
+            ${this.dueDate.toDateString()}`); } return(): void { this.isBorrowed
+            = false; this.borrowerName = undefined; this.dueDate = undefined;
+            console.log(`"${this.title}" returned.`); } }
+
+            <span class="comment">// ---------- DVD ----------</span>
+            class DVD extends LibraryItem implements IBorrowable { public
+            runtime: number; <span class="comment">// minutes</span>
+            public borrowerName?: string; public dueDate?: Date; constructor(id:
+            number, title: string, runtime: number) { super(id, title);
+            this.runtime = runtime; } getInfo(): string { return `📀
+            ${this.title} (${this.runtime} min) [${this.checkAvailability()}]`;
+            } borrow(borrower: string): void { if (this.isBorrowed) {
+            console.log(`"${this.title}" already taken.`); return; }
+            this.isBorrowed = true; this.borrowerName = borrower; this.dueDate =
+            new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); console.log(`DVD
+            "${this.title}" lent to ${borrower}.`); } return(): void {
+            this.isBorrowed = false; this.borrowerName = undefined; this.dueDate
+            = undefined; console.log(`DVD "${this.title}" returned.`); } }
+
+            <span class="comment"
+              >// ---------- usage (polymorphism) ----------</span
+            >
+            const hobbit = new Book(1, "The Hobbit", "J.R.R. Tolkien"); const
+            matrix = new DVD(2, "The Matrix", 136); const items: LibraryItem[] =
+            [hobbit, matrix]; items.forEach(i =&gt; console.log(i.getInfo()));
+            hobbit.borrow("Alice"); console.log(hobbit.getInfo());
+            hobbit.return();
+          </div>
+
+          <aside class="example-box">
+            <i>💡 output expectation:</i>
+            <br />
+            📖 The Hobbit by J.R.R. Tolkien [✅ Available]
+            <br />
+            📀 The Matrix (136 min) [✅ Available]
+            <br />
+            "The Hobbit" borrowed by Alice …
+            <br />
+            📖 The Hobbit … [⛔ Not available]
+            <br />
+            "The Hobbit" returned.
+          </aside>
+        </section>
+
+        <section>
+          <h2>📋 quick reference: types vs OOP keywords</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>keyword / concept</th>
+                <th>purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="small-mono">: string | number</span></td>
+                <td>union type</td>
+              </tr>
+              <tr>
+                <td><span class="small-mono">interface X { }</span></td>
+                <td>define object shape / contract</td>
+              </tr>
+              <tr>
+                <td><span class="small-mono">class Y implements X</span></td>
+                <td>class must satisfy interface X</td>
+              </tr>
+              <tr>
+                <td><span class="small-mono">private</span></td>
+                <td>accessible only inside class</td>
+              </tr>
+              <tr>
+                <td><span class="small-mono">protected</span></td>
+                <td>accessible in class + subclasses</td>
+              </tr>
+              <tr>
+                <td><span class="small-mono">readonly</span></td>
+                <td>can't be modified after init</td>
+              </tr>
+              <tr>
+                <td><span class="small-mono">abstract class</span></td>
+                <td>cannot be instantiated, may have abstract methods</td>
+              </tr>
+              <tr>
+                <td><span class="small-mono">extends</span></td>
+                <td>inheritance (parent class)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>🎯 summary — key takeaways</h2>
+          <ul>
+            <li>
+              <strong>TypeScript</strong> adds a type layer: safer code, better
+              tooling.
+            </li>
+            <li>
+              <strong>OOP</strong> organises code around objects with data +
+              behaviour.
+            </li>
+            <li>
+              <strong>Encapsulation</strong> (public/private/protected) hides
+              internal state.
+            </li>
+            <li>
+              <strong>Interfaces</strong> define contracts; classes
+              <em>implement</em> them.
+            </li>
+            <li>
+              <strong>Inheritance</strong> reuses logic,
+              <strong>polymorphism</strong> lets you treat different classes
+              uniformly.
+            </li>
+            <li>TypeScript + OOP = scalable, maintainable applications.</li>
+          </ul>
+        </section>
+
+        <footer class="footer-note">
+          ⭐ <strong>instructor ready</strong> — you can use these notes
+          directly for teaching.
+          <br />
+          <span class="meta-text"
+            >📎 save or print this page · share with students · all examples are
+            tested with TS 5.x</span
+          >
+          <br />
+          <a href="#top">↑ back to top</a>
+        </footer>
+      </div>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

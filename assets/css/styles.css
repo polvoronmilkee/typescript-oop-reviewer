@@ -1,0 +1,253 @@
+﻿* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #f5f7fb;
+        font-family:
+          "Inter",
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+        color: #1e293b;
+        padding: 2rem 1rem;
+      }
+      .reviewer {
+        max-width: 1100px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 2rem;
+        box-shadow: 0 20px 40px -12px rgba(0, 20, 50, 0.25);
+        overflow: hidden;
+        border: 1px solid #e9eef3;
+      }
+      .header {
+        background: linear-gradient(135deg, #0b1c3a 0%, #1e3a6f 100%);
+        color: white;
+        padding: 2.5rem 3rem;
+      }
+      .header h1 {
+        font-size: 2.8rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .header h1 span {
+        background: #ffcd7a;
+        color: #0b1c3a;
+        padding: 0.2rem 0.8rem;
+        border-radius: 60px;
+        font-size: 1.6rem;
+        font-weight: 500;
+        margin-left: 0.75rem;
+        display: inline-block;
+        vertical-align: middle;
+      }
+      .header .sub {
+        font-size: 1.2rem;
+        color: #bdd3ff;
+        margin-top: 0.5rem;
+        font-weight: 400;
+        max-width: 700px;
+      }
+      .header .meta {
+        margin-top: 1.5rem;
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .badge {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(4px);
+        padding: 0.4rem 1.2rem;
+        border-radius: 40px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .content {
+        padding: 2.5rem 3rem;
+      }
+      h2 {
+        font-size: 1.9rem;
+        font-weight: 600;
+        color: #0f2b4b;
+        margin-top: 2.2rem;
+        margin-bottom: 1.2rem;
+        border-bottom: 3px solid #ffcd7a;
+        padding-bottom: 0.4rem;
+        display: inline-block;
+      }
+      h3 {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #1e3a6f;
+        margin-top: 1.8rem;
+        margin-bottom: 0.8rem;
+      }
+      p {
+        margin-bottom: 1rem;
+        color: #2d3a5e;
+      }
+      .code-block {
+        background: #0d1b2a;
+        color: #e4f0ff;
+        padding: 1.2rem 1.5rem;
+        border-radius: 20px;
+        font-family: "Fira Code", "Cascadia Mono", "Courier New", monospace;
+        font-size: 0.95rem;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin: 1.5rem 0;
+        border-left: 6px solid #ffcd7a;
+        box-shadow: 0 8px 16px -8px #0b1c3a30;
+        line-height: 1.5;
+      }
+      .code-block .comment {
+        color: #9ab3d8;
+        font-style: italic;
+      }
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin: 1.8rem 0;
+      }
+      .card {
+        background: #f8fafd;
+        border-radius: 1.5rem;
+        padding: 1.5rem;
+        border: 1px solid #dde7f0;
+        transition: 0.15s ease;
+      }
+      .card:hover {
+        border-color: #ffb342;
+        background: #fffbf2;
+      }
+      .card h4 {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #132b4b;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .pill {
+        background: #1e3a6f;
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.2rem 0.8rem;
+        border-radius: 30px;
+        letter-spacing: 0.3px;
+      }
+      hr {
+        border: none;
+        border-top: 2px dashed #cbd5e1;
+        margin: 2rem 0;
+      }
+      .pillar-box {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin: 1.5rem 0;
+      }
+      .pillar {
+        flex: 1 1 180px;
+        background: #e7edf8;
+        border-radius: 20px;
+        padding: 1.2rem;
+        border-bottom: 4px solid #ffaa2b;
+      }
+      .pillar strong {
+        font-size: 1.2rem;
+        color: #0f2b4b;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+      .example-box {
+        background: #edf3fa;
+        border-radius: 1.5rem;
+        padding: 1.2rem 1.8rem;
+        border-left: 4px solid #1e3a6f;
+        margin: 1.5rem 0;
+      }
+      .example-box i {
+        color: #1e4a7a;
+      }
+      ul,
+      ol {
+        margin-left: 1.6rem;
+        margin-bottom: 1.5rem;
+      }
+      li {
+        margin-bottom: 0.3rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.8rem 0;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 4px 10px #d9e2ef;
+      }
+      th {
+        background: #1e3a6f;
+        color: white;
+        font-weight: 600;
+        padding: 0.8rem 1.2rem;
+        text-align: left;
+      }
+      td {
+        background: #f8fafc;
+        padding: 0.8rem 1.2rem;
+        border-bottom: 1px solid #d4e0ec;
+      }
+      .footer-note {
+        background: #e9eff9;
+        border-radius: 1.5rem;
+        padding: 1.8rem;
+        text-align: center;
+        margin-top: 2rem;
+        font-size: 1.1rem;
+        border: 1px solid #c2d6ed;
+      }
+      .footer-note a {
+        color: #1d4ed8;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .footer-note .meta-text {
+        font-size: 0.9rem;
+      }
+      .small-mono {
+        background: #1e293b;
+        color: #facc15;
+        padding: 0.2rem 0.5rem;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-family: monospace;
+      }
+      /* print / save as PDF friendly */
+      @media print {
+        body {
+          background: white;
+          padding: 0;
+        }
+        .reviewer {
+          box-shadow: none;
+          border: 1px solid #ccc;
+        }
+        .header {
+          background: #0b1c3a;
+          color: white;
+        }
+        .badge {
+          border: 1px solid gray;
+        }
+      }
